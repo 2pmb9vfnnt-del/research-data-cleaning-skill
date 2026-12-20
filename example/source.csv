@@ -1,0 +1,16 @@
+arm,metric,reading,unit
+ A ,mass,1000,mg
+A,mass,1,g
+A,shift,-9,mm
+B,mass,-9,g
+C,mass,0,g
+D,mass, ２．５ ,g
+E,mass,1,g
+E,mass,2,g
+F,mass,3,?
+G,mass,12000,mg
+H,mass,ND,g
+I,mass,<1,g
+J,shift,3e-2,mm
+K,mass,1?0,g
+L,shift,11,mm

@@ -1,0 +1,12 @@
+{
+  "source":"source.csv (synthetic)", "basis":"order.md §1–2",
+  "key":["arm","metric"], "metric":"metric", "value":"reading", "unit":"unit",
+  "trim":["arm","reading"], "duplicates":"collapse_equal",
+  "metrics":{
+    "mass":{"basis":"order.md §3", "target":"g", "units":{"g":"1","mg":"0.001"},
+      "missing":{"-9":"not_recorded","ND":"not_detected","<1":"below_limit"},
+      "repair":{"２．５":"2.5"}, "min":"0","max":"10","outside":"invalid"},
+    "shift":{"basis":"order.md §4", "target":"mm", "units":{"mm":"1"},
+      "missing":{}, "min":"-10","max":"10","outside":"flag"}
+  }
+}
