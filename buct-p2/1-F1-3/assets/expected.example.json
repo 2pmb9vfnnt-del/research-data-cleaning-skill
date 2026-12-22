@@ -1,0 +1,20 @@
+{
+  "_note": "仅为本 Skill 最小示例的示意输出，不是任何固定案例的答案或正式测评结果。",
+  "case_id": "EXAMPLE-NOT-A-REAL-CASE",
+  "status": "ok",
+  "counts": {
+    "tables": 1,
+    "rows_in": 4,
+    "rows_out": 4,
+    "quarantined": 0,
+    "changes": 7,
+    "flags": 6
+  },
+  "outputs": {
+    "clean_table": "clean/example.csv",
+    "summary": "summary.json"
+  },
+  "limitations": [
+    "示例输入为人工示意，不来自固定科研案例。"
+  ]
+}

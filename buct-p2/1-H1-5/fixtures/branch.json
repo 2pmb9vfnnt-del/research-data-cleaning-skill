@@ -1,0 +1,23 @@
+{
+  "rows": [
+    ["s1", "T", "k1", "u", "point", "1"],
+    ["s2", "T", "k1", "u", "point", "2"],
+    ["s3", "T", "k1", "u", "point", "3"]
+  ],
+  "links": [
+    ["T", "k1", "m", "D1"]
+  ],
+  "rules": [
+    ["m", "u", "point", "v", "1", "0", "0", "5", "[]", "Q1"]
+  ],
+  "edges": [
+    ["s1", "s2", "E1"],
+    ["s1", "s3", "E2"]
+  ],
+  "observations": [
+    ["s1", "hold", null, null, null],
+    ["s2", "hold", null, null, null],
+    ["s3", "hold", null, null, null]
+  ],
+  "places": 0
+}

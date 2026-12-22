@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "",
+  "status": "partial",
+  "field_contract": {
+    "E": ["id", "path", "role", "sha256", "format", "sheet_or_table", "rows", "columns", "unit", "read_method"],
+    "S": ["id", "kind", "method", "scope", "n_level", "inputs", "affected_rows", "reason", "confirmation"],
+    "V": ["id", "layer_id", "plot_type", "rationale", "rejected_types", "geom", "aes", "input_refs", "stat", "n_level", "error_definition", "caption_name", "color_range"],
+    "C": ["id", "text", "refs", "values", "check_ids"],
+    "K": ["id", "target", "expected", "actual", "result", "evidence"]
+  },
+  "E": [],
+  "S": [],
+  "V": [],
+  "C": [],
+  "K": [],
+  "anomalies": [],
+  "changes": [],
+  "uncertainties": []
+}

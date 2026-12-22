@@ -1,0 +1,24 @@
+{
+  "case_id": "demo-example",
+  "data": {"path": "demo.csv", "format": "csv"},
+  "alpha": 0.05,
+  "seed": 20261222,
+  "missing_max_fraction": 0.5,
+  "units": {"score": "points", "dose": "mg"},
+  "dedupe": {"mode": "none"},
+  "assumptions": ["演示数据为合成数据，仅用于说明接口。"],
+  "task_coverage": [
+    {"task_step": "描述 score 分布并比较 A/B 两组差异",
+     "source": "演示问题1", "analyses": ["desc", "main", "sens"]},
+    {"task_step": "评估 dose 与 score 的关联",
+     "source": "演示问题2", "analyses": ["corr"]}
+  ],
+  "analyses": [
+    {"id": "desc", "type": "describe", "outcome": "score", "group": "site"},
+    {"id": "main", "type": "compare", "outcome": "score", "group": "site",
+     "labels": ["A", "B"], "family": "primary"},
+    {"id": "sens", "type": "compare", "outcome": "score", "group": "site",
+     "labels": ["A", "B"], "outlier": "exclude_iqr"},
+    {"id": "corr", "type": "correlate", "x": "dose", "y": "score", "method": "auto"}
+  ]
+}

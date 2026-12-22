@@ -1,0 +1,14 @@
+{
+  "required_fields": [
+    "case_id",
+    "status",
+    "results.score_group_difference",
+    "evidence.analysis_result"
+  ],
+  "field_sources": {
+    "case_id": {"source": "case_meta"},
+    "status": {"source": "run_metadata"},
+    "results.score_group_difference": {"analyses": ["main"]},
+    "evidence.analysis_result": {"source": "artifact"}
+  }
+}

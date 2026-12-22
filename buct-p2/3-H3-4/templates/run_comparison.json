@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.2",
+  "comparison_id": "",
+  "case_id": "",
+  "status": "partial",
+  "protocol": {
+    "input_sha256": "",
+    "task_sha256": "",
+    "same_runtime": false,
+    "runs_per_condition": 0,
+    "conditions": [],
+    "model": "",
+    "harness_version": "",
+    "notes": "",
+    "decision_policy": {
+      "unit": "case_id x condition x replicate; metrics bind to run_id",
+      "pairing": "按 case_id 与 replicate 配对；每个条件每个 replicate 的一次实际运行构成一组对照，缺失保留为缺失。",
+      "protocol_gate": "输入、任务、模型、运行器或环境不一致时 protocol_mismatches 非空，comparison status 保持 partial，metrics status=not_comparable，不报告增益。",
+      "repeat_gate": "每个条件至少 3 个完整配对的实际运行；不足时只报告原始差异，不报告增益。",
+      "aggregation": "保留每次运行原值；按配对列出逐次差值，并仅以中位数与最小-最大值描述；缺失配对不填补，不以均值替代。",
+      "failure_rule": "失败运行保留在 runs；排除须写入 fairness.exclusions 并说明原因，排除后可用配对不足 3 个时不得报告增益。",
+      "metric_status_enum": ["not_comparable", "inconclusive", "gain", "no_gain"],
+      "gain_gate": "协议一致、每个条件至少 3 个完整配对且指标具 direction/decision_rule/threshold 时才判定；协议不一致记 not_comparable，配对数不足记 inconclusive；完整配对后满足规则记 gain，未满足记 no_gain。",
+      "comparison_status_enum": ["partial", "complete"],
+      "completion_gate": "协议一致、每个条件至少 3 个完整配对且所有评价指标完成判定时 status=complete；否则 status=partial。"
+    }
+  },
+  "field_contract": {
+    "run": ["run_id", "condition", "replicate", "status", "input_sha256", "output_dir", "result_json", "files_sha256", "check_ids", "errors"],
+    "metric": ["metric_id", "name", "definition", "unit", "direction", "values", "aggregation", "decision_rule", "threshold", "evidence", "status"]
+  },
+  "runs": [],
+  "metrics": [],
+  "fairness": {
+    "protocol_mismatches": [],
+    "exclusions": [],
+    "confounders": [],
+    "notes": []
+  }
+}

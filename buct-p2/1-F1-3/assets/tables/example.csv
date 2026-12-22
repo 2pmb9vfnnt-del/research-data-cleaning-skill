@@ -1,0 +1,5 @@
+series_id,period,metric,value,unit,quality_note
+A,2024-01,so2, 12.500 ,mg/m3,OK
+a,2024-01,so2,1250,ug/m3,OK
+B,2024-01,so2,ND,ug/m3,ND
+C,2024-01,so2,9999,ug/m3,OK

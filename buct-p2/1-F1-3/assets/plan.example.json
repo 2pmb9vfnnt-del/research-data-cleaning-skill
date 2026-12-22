@@ -1,0 +1,70 @@
+{
+  "case_id": "EXAMPLE-NOT-A-REAL-CASE",
+  "tables": [
+    {
+      "input": "tables/example.csv",
+      "output": "clean/example.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "defaults": {"trim": true, "normalize": "NFC"},
+      "columns": {
+        "period": {
+          "date": {"format": "%Y-%m", "output": "%Y-%m"}
+        },
+        "series_id": {
+          "casefold": true
+        },
+        "metric": {
+          "casefold": true
+        },
+        "quality_note": {
+          "codes": {"ND": "not_detected", "-999": "invalid_qc"}
+        }
+      },
+      "key": ["series_id", "period"],
+      "dedupe": "exact",
+      "metric_column": "metric",
+      "metric_rules": {
+        "so2": {
+          "value_column": "value",
+          "unit_column": "unit",
+          "canonical_unit": "ug/m3",
+          "factors": {"ug/m3": "1", "mg/m3": "1000"},
+          "missing_codes": {"ND": "not_detected", "-999": "invalid_qc"},
+          "min": "0",
+          "max": "2000",
+          "inclusive_min": true,
+          "inclusive_max": true,
+          "on_qc_fail": "flag"
+        }
+      },
+      "sort_by": ["period", "series_id"]
+    }
+  ],
+  "trace": [
+    {
+      "requirement": "示例：series_id 归一大小写，周期按 %Y-%m 保留，值按显式单位因子换算并检查 0–2000 ug/m3。",
+      "source": "assets/plan.example.json（示例，仅说明接口）",
+      "rules": ["columns.series_id.casefold", "columns.period.date", "metric_rules.so2"],
+      "outputs": ["clean/example.csv"],
+      "contract": ["outputs.clean_table"]
+    }
+  ],
+  "downstream": {
+    "statistics": {
+      "basis": ["clean/example.csv"],
+      "assumptions": ["示例不做统计推断；下游统计须同时读取 flags.jsonl。"]
+    },
+    "charts": {
+      "basis": ["clean/example.csv"],
+      "record_columns": ["series_id", "period", "value", "unit"]
+    },
+    "database": {
+      "used": false,
+      "note": "示例为 CSV 输入，无数据库查询。"
+    }
+  },
+  "uncertainties": [],
+  "assumptions": ["示例计划只说明接口，不是任何正式案例的答案。"],
+  "rule_sources": ["示例：应替换为实际 task.md、字典和工单的定位。"]
+}
