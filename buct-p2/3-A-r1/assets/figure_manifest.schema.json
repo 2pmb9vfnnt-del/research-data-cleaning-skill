@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scientific figure manifest (internal evidence schema)",
+  "type": "object",
+  "required": ["schema_version", "case_id", "panels", "files"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string"},
+    "panels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/panel"}
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/file"}
+    },
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "required": ["type", "transform"],
+      "properties": {
+        "type": {"enum": ["continuous", "categorical", "datetime"]},
+        "transform": {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": {"enum": ["identity", "log10", "category", "time"]},
+            "factor": {"type": "number"},
+            "offset": {"type": "number"}
+          },
+          "additionalProperties": true
+        },
+        "unit": {"type": ["string", "null"]},
+        "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": ["number", "string", "null"]}
+        }
+      },
+      "additionalProperties": true
+    },
+    "panel": {
+      "type": "object",
+      "required": ["figure_id", "panel_id", "x_axis", "y_axis", "series"],
+      "properties": {
+        "figure_id": {"type": "string", "minLength": 1},
+        "panel_id": {"type": "string", "minLength": 1},
+        "mark": {"type": "string"},
+        "x_axis": {"$ref": "#/$defs/axis"},
+        "y_axis": {"$ref": "#/$defs/axis"},
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["series_id"],
+            "properties": {
+              "series_id": {"type": "string", "minLength": 1},
+              "label": {"type": "string"},
+              "color": {"type": "string"},
+              "marker": {"type": "string"},
+              "linestyle": {"type": "string"},
+              "linewidth": {"type": "number"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "color_scale": {
+          "type": "object",
+          "required": ["vmin", "vmax", "scale"],
+          "properties": {
+            "vmin": {"type": "number"},
+            "vmax": {"type": "number"},
+            "vcenter": {"type": "number"},
+            "scale": {"enum": ["sequential", "diverging"]},
+            "missing_color": {"type": "string"},
+            "out_of_range": {"enum": ["not_allowed", "clip"]}
+          },
+          "additionalProperties": true
+        },
+        "stats_refs": {"type": "array", "items": {"type": "string"}},
+        "bins": {"type": "array", "items": {"type": "number"}},
+        "smoothing": {"type": ["string", "object", "null"]},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "file": {
+      "type": "object",
+      "required": ["path", "role", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
