@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "case_id": "REPLACE-WITH-CASE-ID",
+  "example_note": "示例，不是正式结果。必须替换 case_id、base_pptx、REPLACE-WITH-PAPER.pdf、图片路径和“示例模板-*”布局名；布局名须取自实际 inspect 输出，不得使用 PowerPoint 默认名。",
+  "title": "示例：模板继承与证据映射（非正式结果）",
+  "audience": "示例受众：熟悉该领域的科研组会听众",
+  "duration_min": 5,
+  "base_pptx": "REPLACE-WITH-BASE-PPTX.pptx",
+  "mode": "template",
+  "expected_slides": 3,
+  "task_refs": {
+    "audience": {"file": "task.md", "locator": "示例：受众要求"},
+    "duration_min": {"file": "task.md", "locator": "示例：时长要求"},
+    "expected_slides": {"file": "task.md", "locator": "示例：页数要求"}
+  },
+  "constraints": {
+    "min_font_pt": 12,
+    "required_page_types": ["cover", "result", "conclusion"]
+  },
+  "uncertainty": ["示例计划：所有数值和定位均为占位，不代表真实研究结果"],
+  "coverage": {
+    "paper_story": ["S02"],
+    "page_structure": ["S01", "S02", "S03"],
+    "figure_refs": ["S02"],
+    "narrative_logic": ["S01", "S02", "S03"],
+    "template_constraints": ["template_map.json"],
+    "export_rendering": ["presentation.pdf", "render_manifest.json", "page_reviews.json"]
+  },
+  "slides": [
+    {
+      "id": "S01",
+      "page_type": "cover",
+      "layout": "示例模板-封面",
+      "structural": true,
+      "claim": "示例封面：说明研究主题和报告范围",
+      "source_refs": [],
+      "uncertainty": [],
+      "notes": "示例讲稿：本页只介绍报告范围，不新增论文事实。",
+      "texts": [
+        {"placeholder": "0", "paragraphs": [{"text": "示例标题：某研究主题"}]},
+        {"placeholder": "1", "paragraphs": [{"text": "示例副标题，不是正式案例文字"}]}
+      ],
+      "images": []
+    },
+    {
+      "id": "S02",
+      "page_type": "result",
+      "layout": "示例模板-内容",
+      "structural": false,
+      "claim": "示例结果页：论文中的一条结果（必须替换为源文实际内容）",
+      "source_refs": [
+        {"file": "REPLACE-WITH-PAPER.pdf", "page": 1, "locator": "示例定位：摘要或图 1，非真实数据"}
+      ],
+      "uncertainty": ["示例：具体数值与统计口径待按源文核对"],
+      "notes": "示例讲稿：说明结果、限定条件和来源图号。",
+      "texts": [
+        {"placeholder": "0", "paragraphs": [{"text": "示例结果页标题"}]},
+        {"placeholder": "1", "paragraphs": [
+          {"text": "证据：来自示例论文的图 1，数值待按实际源文填写", "level": 0},
+          {"text": "限制：示例文字，不构成科学结论", "level": 1}
+        ]}
+      ],
+      "images": [
+        {
+          "placeholder": "2",
+          "path": "figs/indicative.png",
+          "source_ref": {"file": "REPLACE-WITH-PAPER.pdf", "page": 1, "locator": "图 1"},
+          "alt": "示例图：实际使用时必须换成从源文取得的真实图表",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "page_type": "conclusion",
+      "layout": "示例模板-结论",
+      "structural": false,
+      "claim": "示例结论页：只归纳源文已报告的结果与限制",
+      "source_refs": [
+        {"file": "REPLACE-WITH-PAPER.pdf", "page": 2, "locator": "示例定位：讨论或结论段"}
+      ],
+      "uncertainty": ["示例结论不替代对源文的逐条核对"],
+      "notes": "示例讲稿：复述主要结果、适用条件和未解决问题。",
+      "texts": [
+        {"placeholder": "0", "paragraphs": [{"text": "示例结论页标题"}]},
+        {"placeholder": "1", "paragraphs": [
+          {"text": "要点：示例文字，须替换为源文结论", "level": 0},
+          {"text": "限制：示例文字，须保留源文不确定性", "level": 1}
+        ]}
+      ],
+      "images": []
+    }
+  ]
+}

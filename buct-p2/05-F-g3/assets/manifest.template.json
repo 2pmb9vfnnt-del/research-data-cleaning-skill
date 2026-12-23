@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "case_id": "",
+  "run_status": "draft",
+  "style": "/app/output/style.json",
+  "style_version": "v1",
+  "result_path": "/app/output/result.json",
+  "result_contract": {
+    "source": "/input/case.json",
+    "required_fields": [
+      "case_id"
+    ]
+  },
+  "figures": [],
+  "assets": [],
+  "bindings": [],
+  "deliverables": [],
+  "review": {
+    "figures": {},
+    "notes": []
+  }
+}
