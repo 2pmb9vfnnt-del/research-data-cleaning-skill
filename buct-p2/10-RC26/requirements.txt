@@ -1,0 +1,5 @@
+python-pptx>=1.0,<1.1
+PyMuPDF>=1.24.4,<2
+Pillow>=10,<15
+lxml>=5,<8
+XlsxWriter>=3,<4

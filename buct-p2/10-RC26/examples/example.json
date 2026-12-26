@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "case_id": "EXAMPLE-REPLACE",
+  "mode": "template",
+  "template": "REPLACE-with-real-template.pptx",
+  "audience": "示例受众；改为任务原文",
+  "duration_min": 4,
+  "expected_slides": 3,
+  "min_font_pt": 14,
+  "task_refs": {
+    "audience": {"file":"task.md", "locator":"实际受众段落"},
+    "duration_min": {"file":"task.md", "locator":"实际时长段落"},
+    "expected_slides": {"file":"task.md", "locator":"实际页数段落"}
+  },
+  "uncertainty": ["示例占位，非正式材料或结果"],
+  "slides": [
+    {"id":"S1", "type":"cover", "structural":true, "layout":"REPLACE-cover-key", "claim":"示例封面", "notes":"说明研究问题和报告范围。替换为实际讲稿。", "seconds":20, "uncertainty":[], "sources":[], "actions":[{"ph":"title","text":"替换为研究题目"}]},
+    {"id":"S2", "type":"result", "layout":"REPLACE-content-key", "claim":"示例主张——替换为源文支持的比较", "notes":"先说明方法和比较组，再通过实际源图解释结果、单位与条件。", "seconds":120, "uncertainty":["示例：不能据观察关联推出因果"], "sources":[{"file":"REPLACE-paper.pdf","page":1,"locator":"替换为实际结果段和图号"}], "actions":[{"ph":"title","text":"替换为源文支持的一句结果"},{"ph":"body","text":["方法：替换为实际对照与指标","结果：替换为实际数值、图号与统计口径"]}]},
+    {"id":"S3", "type":"conclusion", "layout":"REPLACE-conclusion-key", "claim":"示例结论——替换为材料中的主要发现及限制", "notes":"重述发现，指出限制，并说明不外推到何处。", "seconds":60, "uncertainty":[], "sources":[{"file":"REPLACE-paper.pdf","page":1,"locator":"替换为实际讨论和限制"}], "actions":[{"ph":"title","text":"替换为最终结论"},{"ph":"body","text":"替换为主结论及研究适用范围"}]}
+  ]
+}
