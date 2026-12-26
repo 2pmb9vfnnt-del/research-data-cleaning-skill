@@ -1,0 +1,3 @@
+# Optional PDF metadata parser for scripts/audit_deck.py.
+# The script also accepts pypdf>=3.0,<7 when PyMuPDF is unavailable.
+PyMuPDF>=1.23,<2
