@@ -1,0 +1,10 @@
+{
+  "example_only": true,
+  "case_id": "EXAMPLE-ONLY",
+  "required_fields": ["case_id", "status", "artifacts.deck", "evidence_map"],
+  "required_present_fields": ["open_issues", "change_record"],
+  "allowed_status": ["complete", "partial", "failed"],
+  "require_checks": ["validation.plan", "validation.deck", "validation.science"],
+  "require_change_record": true,
+  "required_artifact_paths": ["/app/work/example_only_deck.pptx"]
+}

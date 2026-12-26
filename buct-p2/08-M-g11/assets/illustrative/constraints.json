@@ -1,0 +1,9 @@
+{
+  "example_only": true,
+  "case_id": "EXAMPLE-ONLY",
+  "slide_count": 1,
+  "slide_count_mode": "exact",
+  "slide_count_note": "example: title slide is not counted",
+  "duration_seconds": 60,
+  "duration_mode": "exact"
+}

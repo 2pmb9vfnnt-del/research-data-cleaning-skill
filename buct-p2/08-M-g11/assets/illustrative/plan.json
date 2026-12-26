@@ -1,0 +1,64 @@
+{
+  "example_only": true,
+  "case_id": "EXAMPLE-ONLY",
+  "total_seconds": 60,
+  "slides": [
+    {
+      "slide_id": "S01",
+      "purpose": "title",
+      "assertion_title": "EXAMPLE ONLY: 一个待检验的研究问题",
+      "claim": "这是接口示例，不是正式案例内容。",
+      "evidence_ids": [],
+      "source_anchors": [],
+      "source_labels": [],
+      "on_slide_text": ["EXAMPLE ONLY", "示意标题"],
+      "visual_assets": [],
+      "layout_id": "1",
+      "speaker_notes": "这是示例备注，用来说明标题页也需要独立的讲述目的与到下一页的过渡。",
+      "transition": "先说明研究问题，再进入示例结果页。",
+      "qa_backup": [],
+      "target_seconds": 0,
+      "weight": 0,
+      "time_rationale": "标题页不计入示例时长。",
+      "counts_toward_time": false,
+      "counts_toward_slide_total": false,
+      "start_origin": null,
+      "priority": "core",
+      "status": "planned",
+      "uncertainty": []
+    },
+    {
+      "slide_id": "S02",
+      "purpose": "result",
+      "assertion_title": "EXAMPLE ONLY: 示意主张",
+      "claim": "示例数据仅用于说明页级证据映射接口。",
+      "evidence_ids": ["E01"],
+      "source_anchors": [
+        {"source_id": "P1", "pdf_page": 1, "section": "EXAMPLE", "label": "Fig. 1"}
+      ],
+      "source_labels": [
+        {"text": "Source: Fig. 1 (p. 1)", "anchor": 0}
+      ],
+      "on_slide_text": ["示例结果短语", "必须保留来源与单位"],
+      "visual_assets": [],
+      "layout_id": "2",
+      "speaker_notes": "先解释这张图支持的单一判断，再指出不能外推的条件；被追问时回到示例页码和图注，而不是补充未提供的数值。",
+      "science_check": {
+        "numbers_units": [],
+        "method_names": [],
+        "attribution": {"types": ["own_result"], "note": "模拟主结果归属，仅为接口夹具，非真实科研内容。"}
+      },
+      "transition": "下一页示例将说明如何交代限制。",
+      "qa_backup": ["EXAMPLE p. 1 图注是唯一示例定位。"],
+      "target_seconds": 60,
+      "weight": 1,
+      "time_rationale": "示例只有一个计入时长的证据页，因此权重为 1。",
+      "counts_toward_time": true,
+      "counts_toward_slide_total": true,
+      "start_origin": null,
+      "priority": "core",
+      "status": "planned",
+      "uncertainty": []
+    }
+  ]
+}

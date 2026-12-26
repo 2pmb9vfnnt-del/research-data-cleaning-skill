@@ -1,0 +1,20 @@
+{
+  "example_only": true,
+  "tool": "audit_deck.py",
+  "created_from_sha256": "example-only-not-a-real-hash",
+  "slide_size": {"cx": 12192000, "cy": 6858000},
+  "parts": {},
+  "allowed_changed_parts": [],
+  "start_slides": [
+    {
+      "start_slide_id": "1",
+      "position": 1,
+      "part": "ppt/slides/slide1.xml",
+      "sha256": "example-only-not-a-real-hash",
+      "layout": "1",
+      "text_blocks": ["EXAMPLE ONLY", "示意标题"],
+      "images": {},
+      "tables": []
+    }
+  ]
+}

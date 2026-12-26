@@ -1,0 +1,19 @@
+{
+  "example_only": true,
+  "case_id": "EXAMPLE-ONLY",
+  "status": "partial",
+  "artifacts": {
+    "deck": "/app/work/example_only_deck.pptx"
+  },
+  "evidence_map": "/skills/weekly-skill/assets/illustrative/evidence.json",
+  "sources": [],
+  "validation": {
+    "plan": "pass",
+    "deck": "pass",
+    "science": "not_run",
+    "render": "not_run"
+  },
+  "change_record": [],
+  "open_issues": ["科学复核与渲染未执行：本示例仅验证接口与路径。"],
+  "uncertainties": ["示例仅含接口夹具，不含科研内容或正式结果。"]
+}

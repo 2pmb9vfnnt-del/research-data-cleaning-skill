@@ -1,0 +1,32 @@
+{
+  "example_only": true,
+  "case_id": "EXAMPLE-ONLY",
+  "sources": [
+    {
+      "source_id": "P1",
+      "path": "EXAMPLE-ONLY/not-a-real-paper.pdf",
+      "sha256": "example-only-not-a-real-hash",
+      "document_type": "paper",
+      "read_status": "read",
+      "notes": "Interface fixture only; no scientific content."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E01",
+      "source_id": "P1",
+      "pdf_page": 1,
+      "printed_page": "",
+      "section": "EXAMPLE",
+      "label": "Fig. 1",
+      "locator": "illustrative fixture, not a real paper",
+      "evidence_type": "main_result",
+      "excerpt": "Illustrative excerpt only; not a research finding.",
+      "values": "none",
+      "asset_ids": ["A01"],
+      "supports_claim": "Demonstrates the evidence mapping interface.",
+      "confidence": "high",
+      "uncertainty": []
+    }
+  ]
+}
