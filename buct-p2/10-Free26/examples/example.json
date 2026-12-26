@@ -1,0 +1,22 @@
+{
+  "schema_version":3, "case_id":"DEMO-LAB", "template":"template.pptx", "paper":"note.pdf",
+  "audience":"lab students", "duration_min":1.5, "expected_slides":3, "min_font_pt":12,
+  "task_ref":{"file":"task.md","locator":"sole instruction: audience, limit, count, chart and numbering"},
+  "title_pt":32, "body_pt":23, "number":true, "number_pt":14,
+  "uncertainty":["One reading per lamp, no uncertainty estimate."],
+  "slides":[
+    {"type":"cover","layout":1,"title":"Do both lamps read alike?","body":"Bench check  /  a single observation",
+     "seconds":12,"notes":"We have two lamp readings, not a lifetime test. I will compare them on the reported scale, then explain the limit of that comparison.",
+     "sources":[[1,"Title and design: single readings","Lamp check"]],"uncertainty":["Only one bench check."]},
+    {"type":"result","layout":2,"title":"Table 1   /   Lamp B reads higher",
+     "seconds":35,"notes":"The source table reports one light reading per lamp. The bars show lux. Compare A at 42 with B at 48, on the same axis starting at zero. This is a comparison of the two readings, not a test of which lamp performs better on average. What would repeated readings tell us?",
+     "sources":[[1,"Table 1; A and B, in lux. Values transcribed, not estimated from height.","A: 42 lux; B: 48 lux"]],
+     "actions":[{"op":"chart","ph":1,"source":0,"chart_type":"column","categories":["A","B"],"series":[{"name":"Reading","values":[42,48]}],"units":"lux"}],
+     "pairs":[["Reading","A","42",0],["Reading","B","48",0]],"uncertainty":["No dispersion supplied."]},
+    {"type":"conclusion","layout":2,"title":"One reading cannot show repeatability",
+     "body":[{"text":"B reads higher in this check only","bold":true,"after_pt":10},"No replicate readings","Source: Lamp check, Table 1"],
+     "seconds":28,"notes":"B reads higher on this bench check, but neither lamp was measured twice. The observation does not establish repeatability or the expected ordering on another day. My suggestion is to repeat the check under controlled conditions before drawing a general conclusion.",
+     "sources":[[1,"Table 1 and limitation; no replicate measurements","No replicate readings"]],
+     "pins":[["No replicate readings",0]],"uncertainty":["Repeatability unknown; the proposed follow-up is a suggestion."]}
+  ]
+}
